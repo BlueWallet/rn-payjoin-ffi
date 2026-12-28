@@ -18,13 +18,13 @@ concurrency:
 env:
   NDK_VERSION: 28.2.13676358
   CARGO_NDK_VERSION: 4.1.2
-  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 
 jobs:
   # macOS runners are scarce, so everything that needs one is a single job.
   package:
     name: Build, e2e (iOS, Mac Catalyst)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 180
     outputs:
       sha256: ${{ steps.sha256.outputs.sha256 }}
