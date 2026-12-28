@@ -1,0 +1,27 @@
+# Everything under android/, ios/, cpp/ and src/ is generated from this file by
+# uniffi-bindgen-react-native. The Rust source is the rust-payjoin submodule.
+rust:
+  directory: rust-payjoin/payjoin-ffi
+  manifestPath: Cargo.toml
+
+bindings:
+  cpp: cpp/generated
+  ts: src/generated
+
+android:
+  useSharedLibrary: true
+  targets:
+    - arm64-v8a
+    - armeabi-v7a
+    - x86
+    - x86_64
+
+ios:
+  targets:
+    - aarch64-apple-ios
+    - aarch64-apple-ios-sim
+    - x86_64-apple-ios
+
+turboModule:
+  cpp: cpp
+  ts: src

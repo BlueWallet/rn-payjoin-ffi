@@ -1,0 +1,3 @@
+[submodule "rust-payjoin"]
+	path = rust-payjoin
+	url = https://github.com/payjoin/rust-payjoin

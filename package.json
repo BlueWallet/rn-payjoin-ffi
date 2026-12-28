@@ -1,0 +1,80 @@
+{
+  "name": "rn-payjoin-ffi",
+  "version": "0.27.0",
+  "description": "React Native bindings for payjoin-ffi, with prebuilt libraries for Android, iOS and Mac Catalyst",
+  "homepage": "https://github.com/BlueWallet/rn-payjoin-ffi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueWallet/rn-payjoin-ffi.git"
+  },
+  "license": "MIT",
+  "author": "BlueWallet",
+  "keywords": [
+    "payjoin",
+    "bip77",
+    "bitcoin",
+    "react-native"
+  ],
+  "react-native": "./src/index.tsx",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/index.d.ts",
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "*.podspec",
+    "RnPayjoinFfiFramework.xcframework",
+    "!**/build",
+    "!**/.*"
+  ],
+  "scripts": {
+    "ubrn:android": "ubrn build android --release --and-generate --config ubrn.config.yaml",
+    "ubrn:ios": "ubrn build ios --release --and-generate --config ubrn.config.yaml",
+    "build": "bob build",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf lib cpp android ios *.podspec *.xcframework src artifacts"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.76.0"
+  },
+  "dependencies": {
+    "@ubjs/core": "0.31.0-8",
+    "uniffi-bindgen-react-native": "0.31.0-8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-builder-bob": "0.40.18",
+    "typescript": "5.9.3"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "RnPayjoinFfiSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.rnpayjoinffi"
+    }
+  }
+}
