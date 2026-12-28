@@ -30,10 +30,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "ubrn:android": "ubrn build android --release --and-generate --config ubrn.config.yaml",
-    "ubrn:ios": "ubrn build ios --release --and-generate --config ubrn.config.yaml",
     "build": "bob build",
-    "typecheck": "tsc --noEmit",
     "clean": "rm -rf lib cpp android ios *.podspec *.xcframework src artifacts"
   },
   "peerDependencies": {
