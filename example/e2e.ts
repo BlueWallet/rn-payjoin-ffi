@@ -1,6 +1,7 @@
-// A complete BIP77 payjoin, sender and receiver both in this app, through the
-// directory and relay named in e2e.config.json. Nothing is broadcast: the coins
-// are made up and the "signature" below is filler.
+// A BIP77 session between a sender and a receiver that both live in this app,
+// through the directory and relay named in e2e.config.json. It tests the
+// bindings and the transport, not payjoin: the receiver adds no input, the
+// coins are made up, the "signature" below is filler and nothing is broadcast.
 import * as pj from 'rn-payjoin-ffi';
 
 import config from './e2e.config.json';

@@ -5,11 +5,11 @@
 // one stands in for it. A relay only forwards opaque bodies; everything that is
 // payjoin stays in the app and in the directory.
 //
-//   node e2e/server.mjs [timeoutSeconds]    exits 0 on PASS, 1 on FAIL or timeout
+//   node e2e/server.mjs    exits 0 on PASS, 1 on FAIL or when the app stays silent
 import http from 'node:http';
 
 const PORT = 18088;
-const timeout = Number(process.argv[2] ?? 300) * 1000;
+const TIMEOUT = 5 * 60 * 1000;
 
 const body = async req => {
   const chunks = [];
@@ -45,4 +45,4 @@ http
 setTimeout(() => {
   console.error('no result from the app');
   process.exit(1);
-}, timeout);
+}, TIMEOUT);
