@@ -1,6 +1,6 @@
 {
   "name": "rn-payjoin-ffi",
-  "version": "0.27.0",
+  "version": "0.27.0-beta.1",
   "description": "React Native bindings for payjoin-ffi, with prebuilt libraries for Android, iOS and Mac Catalyst",
   "homepage": "https://github.com/BlueWallet/rn-payjoin-ffi#readme",
   "repository": {

@@ -1742,7 +1742,7 @@ PODS:
     - React-utils (= 0.88.2)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.88.2)
-  - RnPayjoinFfi (0.27.0):
+  - RnPayjoinFfi (0.27.0-beta.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2128,7 +2128,7 @@ SPEC CHECKSUMS:
   ReactCodegen: 3a270517fbd7d48dde6de23c0db7d61d2e2e516f
   ReactCommon: e82bb452445a5cd69894437db86bfa6730ea1e0a
   ReactNativeDependencies: fdca3950d3fa317e8fc97d7690e9385aacd44720
-  RnPayjoinFfi: 76cefe23c3c35fc1926cb9d162a89b221bdaeac3
+  RnPayjoinFfi: b0dd0b1576d3bed6606cd292a07850f724492c0d
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   uniffi-bindgen-react-native: 4865d1336c21af7d18342f2ed1441ec40c0ec1ee
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e

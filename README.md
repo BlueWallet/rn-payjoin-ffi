@@ -4,7 +4,7 @@ React Native bindings for [payjoin-ffi](https://github.com/payjoin/rust-payjoin/
 
 The package adds no API of its own. It exports what [uniffi-bindgen-react-native](https://github.com/jhugman/uniffi-bindgen-react-native) generates from payjoin-ffi, the same API as the [`payjoin`](https://www.npmjs.com/package/payjoin) WebAssembly package, which React Native cannot run because Hermes has no WebAssembly.
 
-The package version is the payjoin-ffi version it was built from. A rebuild of the same payjoin-ffi version gets a numbered suffix, `0.27.0-1` after `0.27.0`, as uniffi-bindgen-react-native does. Tools that compare versions read the suffix as a pre-release, so go by the release date.
+The package version is the payjoin-ffi version it was built from. A rebuild of the same payjoin-ffi version gets a numbered suffix, `0.27.0-1` after `0.27.0`, as uniffi-bindgen-react-native does. Tools that compare versions read the suffix as a pre-release, so go by the release date. A `beta` suffix marks a release made before the package itself is settled.
 
 | Platform     | Architectures                      |
 | ------------ | ---------------------------------- |
@@ -19,7 +19,7 @@ Tested with React Native 0.88, Hermes and the New Architecture.
 The package is published as a tarball attached to each [release](https://github.com/BlueWallet/rn-payjoin-ffi/releases), not to npm:
 
 ```sh
-npm install https://github.com/BlueWallet/rn-payjoin-ffi/releases/download/v0.27.0/rn-payjoin-ffi.tgz
+npm install https://github.com/BlueWallet/rn-payjoin-ffi/releases/download/v0.27.0-beta.1/rn-payjoin-ffi.tgz
 npm install --save-exact uniffi-bindgen-react-native@0.31.0-8
 cd ios && pod install
 ```
@@ -50,7 +50,7 @@ The tarball carries a build provenance attestation. To check a download before i
 
 ```sh
 gh attestation verify rn-payjoin-ffi.tgz --repo BlueWallet/rn-payjoin-ffi \
-  --signer-workflow BlueWallet/rn-payjoin-ffi/.github/workflows/ci.yml --source-ref refs/tags/v0.27.0
+  --signer-workflow BlueWallet/rn-payjoin-ffi/.github/workflows/ci.yml --source-ref refs/tags/v0.27.0-beta.1
 ```
 
 ## Build
