@@ -62,7 +62,12 @@ ios)
   cp "$target/aarch64-apple-ios/release/libpayjoin_ffi.a" "$slices/ios/"
   cp "$target/lipo/ios-simulator/libpayjoin_ffi.a" "$slices/ios-simulator/"
   lipo -create "$target"/{aarch64,x86_64}-apple-ios-macabi/release/libpayjoin_ffi.a -output "$slices/maccatalyst/libpayjoin_ffi.a"
-  # Debug info is over a third of each archive and no app links it.
+  # Debug info and the bitcode of the Rust standard library are over a third of
+  # each archive and no app links them. Only the newest strip removes bitcode.
+  objcopy=$(echo "$(rustc --print sysroot)"/lib/rustlib/*/bin/rust-objcopy)
+  for archive in "$slices"/*/libpayjoin_ffi.a; do
+    "$objcopy" --remove-section=__LLVM,__bitcode "$archive"
+  done
   strip -S "$slices"/*/libpayjoin_ffi.a
   xcodebuild -create-xcframework \
     -library "$slices/ios/libpayjoin_ffi.a" \
